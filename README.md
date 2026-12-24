@@ -74,6 +74,20 @@ Agent 会自动生成标准 JSON（含章节、题干、选项、答案、解析
 
 ---
 
+## 高频疑难排版处理：双文件 PDF 配对 & Word 标红/高亮答案
+
+很多用户手头的真题或岗位资料不是纯 Markdown，而是以下两类最容易让普通正则脚本翻车的文档：
+
+1. **题目 PDF 与答案解析 PDF 分属两个独立文件**（或答案集中在书后/每章末尾）：
+   - 自己写脚本合并时容易因多章题号重置、双栏乱序或答案缺题导致整体错位；
+   - 可直接在题小通智能导入页选择「**分开上传**」，分别传入题本 PDF 和答案解析 PDF，系统按章节与题号自动配对，支持文字版与扫描版 PDF，配对不上的题目留入「待补答案」而不乱填；详见 [PDF / 双文件题库导入指南](https://tixiaotong.com/daoru/pdf/)。
+2. **Word 题库里没有写「答案：B」，而是用红色字体、黄色高亮或加粗标答**：
+   - 切勿直接复制为纯文本（会丢失 `w:color` / `w:highlight` 样式信息）；
+   - 路线 A：直接上传原版 `.docx`/`.doc`（复杂 WPS 排版建议另存为彩色 PDF）至题小通智能导入，自动识别视觉标答，详见 [Word 答案标红/高亮导入指南](https://tixiaotong.com/daoru/daan-biaohong/)；
+   - 路线 B（开发者本地清洗后用本仓库 Skill 免费直推）：用 `python-docx` 遍历段落中的 `run.font.color.rgb` 与 `run.font.highlight_color` 提取正确选项，按 `schema.md` 输出 JSON 后运行 `python3 tixiaotong.py import bank.json` 免费推送到私有题库。
+
+---
+
 ## 安全设计
 
 - `tixiaotong.py` 零第三方依赖，仅使用 Python 标准库；
@@ -91,3 +105,4 @@ Agent 会自动生成标准 JSON（含章节、题干、选项、答案、解析
 - 老师布置刷题与打卡：[https://tixiaotong.com/daoru/laoshi/](https://tixiaotong.com/daoru/laoshi/)
 - 原创题库一码一用兑换码分发：[https://tixiaotong.com/daoru/chuangzuozhe/](https://tixiaotong.com/daoru/chuangzuozhe/)
 - 常见问题与产品事实：[https://tixiaotong.com/faq/](https://tixiaotong.com/faq/) · [llms.txt](https://tixiaotong.com/llms.txt)
+
